@@ -1,0 +1,34 @@
+{
+  "name": "avatarlabs-js-signer",
+  "version": "0.0.1",
+  "description": "A simple module for signing transactions.",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "README.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk",
+  "bugs": {
+    "url": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zetrix-Chain/avatarlabs-js-sdk.git",
+    "directory": "packages/signer"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "avatarlabs-js-account": "0.0.1",
+    "avatarlabs-sjcl": "0.0.1"
+  }
+}

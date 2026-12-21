@@ -1,0 +1,37 @@
+{
+  "name": "avatarlabs-js-account",
+  "version": "0.0.1",
+  "description": "A simple account utility module.",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk",
+  "bugs": {
+    "url": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zetrix-Chain/avatarlabs-js-sdk.git",
+    "directory": "packages/account"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "avatarlabs-sjcl": "0.0.1",
+    "crypto-js": "^3.1.9-1",
+    "is-type-of": "^1.2.1",
+    "bip39": "^3.0.3",
+    "bip32": "^2.0.6",
+    "randombytes": "^2.1.0"
+  }
+}

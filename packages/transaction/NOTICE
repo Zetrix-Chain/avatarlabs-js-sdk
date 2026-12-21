@@ -1,0 +1,5 @@
+avatarlabs-js-transaction
+
+Licensed under the ISC license (see the `license` field in package.json).
+
+lib/protobuf/*_pb.js are protoc-generated files.

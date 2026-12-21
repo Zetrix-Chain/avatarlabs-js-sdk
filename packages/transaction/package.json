@@ -1,0 +1,40 @@
+{
+  "name": "avatarlabs-js-transaction",
+  "version": "0.0.1",
+  "description": "A transaction module for the AvatarLabs chain.",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "README.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk",
+  "bugs": {
+    "url": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zetrix-Chain/avatarlabs-js-sdk.git",
+    "directory": "packages/transaction"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "avatarlabs-js-account": "0.0.1",
+    "avatarlabs-js-signer": "0.0.1",
+    "avatarlabs-js-util": "0.0.1",
+    "crypto-js": "3.1.9-1",
+    "google-protobuf": "^3.10.0-rc.1",
+    "long": "^4.0.0",
+    "request-promise": "^4.2.2",
+    "sha256": "^0.2.0"
+  }
+}

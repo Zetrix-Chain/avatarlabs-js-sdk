@@ -1,0 +1,34 @@
+{
+  "name": "avatarlabs-js-unit",
+  "version": "0.0.1",
+  "description": "Unit conversion helpers (gas, uGas, token decimals) for the AvatarLabs chain.",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "README.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk",
+  "bugs": {
+    "url": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zetrix-Chain/avatarlabs-js-sdk.git",
+    "directory": "packages/unit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "bignumber.js": "^9.0.0",
+    "long": "^4.0.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "avatarlabs-js-plugin-wallet",
+  "version": "0.0.1",
+  "description": "Browser plug-in wallet bridge for the AvatarLabs chain (talks to window.bew).",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "README.md",
+    "NOTICE",
+    "LICENSE.upstream"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk",
+  "bugs": {
+    "url": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zetrix-Chain/avatarlabs-js-sdk.git",
+    "directory": "packages/plugin-wallet"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {}
+}

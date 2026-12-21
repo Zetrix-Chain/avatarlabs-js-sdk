@@ -1,0 +1,26 @@
+{
+  "name": "avatarlabs-js-sdk",
+  "version": "0.0.1",
+  "private": true,
+  "description": "AvatarLabs JavaScript SDK monorepo (avatarlabs-sjcl, avatarlabs-js-account, -signer, -transaction, -query, -unit, -util, -plugin-wallet, -web) for the AvatarLabs chain (native coin AVTR).",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "vitest run && npm test --workspaces",
+    "test:coverage": "npm run test:coverage --workspaces --if-present"
+  },
+  "license": "ISC",
+  "homepage": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk",
+  "bugs": {
+    "url": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zetrix-Chain/avatarlabs-js-sdk.git"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}

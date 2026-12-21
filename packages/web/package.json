@@ -1,0 +1,37 @@
+{
+  "name": "avatarlabs-js-web",
+  "version": "0.0.1",
+  "description": "A light-weight, highly optimised JS utility for AvatarLabs",
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk",
+  "bugs": {
+    "url": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zetrix-Chain/avatarlabs-js-sdk.git",
+    "directory": "packages/web"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "avatarlabs-js-account": "0.0.1",
+    "avatarlabs-js-plugin-wallet": "0.0.1",
+    "avatarlabs-js-query": "0.0.1",
+    "avatarlabs-js-signer": "0.0.1",
+    "avatarlabs-js-transaction": "0.0.1",
+    "avatarlabs-js-unit": "0.0.1"
+  }
+}

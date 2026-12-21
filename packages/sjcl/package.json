@@ -1,0 +1,40 @@
+{
+  "name": "avatarlabs-sjcl",
+  "version": "0.0.1",
+  "description": "Stanford Javascript Crypto Library",
+  "main": "sjcl.js",
+  "author": "bitwiseshiftleft",
+  "license": "(BSD-2-Clause OR GPL-2.0-only)",
+  "homepage": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk",
+  "bugs": {
+    "url": "https://github.com/Zetrix-Chain/avatarlabs-js-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zetrix-Chain/avatarlabs-js-sdk.git",
+    "directory": "packages/sjcl"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "encryption",
+    "high-level",
+    "crypto"
+  ],
+  "files": [
+    "sjcl.js",
+    "LICENSE.txt",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "browser": {
+    "crypto": false
+  },
+  "engines": {
+    "node": "*"
+  }
+}

@@ -1,0 +1,5 @@
+avatarlabs-js-signer
+
+Licensed under the ISC license (see the `license` field in package.json).
+
+lib/vendor/nacl.js is a vendored TweetNaCl.js build. TweetNaCl.js is in the public domain (https://tweetnacl.js.org).
