@@ -20,6 +20,6 @@ The library talks to the wallet extension through the global **`window.bew`**. T
 - Needs a browser `window`; constructing it in Node throws a `ReferenceError`. The "give up" error is thrown from a timer callback, so it cannot be caught.
 - `on()` adds a window `message` listener every call and cannot remove it; `init()` ignores its argument.
 - The empty-`nonce` message says `{gasFee}`; the `gasFee` regex has an unescaped dot; `signTransaction` mutates the passed object.
-- Licence: `package.json` declares ISC, while `LICENSE.upstream` contains the GPL-3 text (see `NOTICE`).
+- Licence: `package.json` declares ISC, while `LICENSE.gpl3` contains the GPL-3 text (see `NOTICE`).
 
 Tests: `npm test` (vitest, with a fake `window`).

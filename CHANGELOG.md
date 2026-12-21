@@ -34,5 +34,5 @@ Initial release of the AvatarLabs JS SDK for the AvatarLabs chain (native coin A
 
 ### Notes
 - `avatarlabs-js-plugin-wallet` uses the extension global `window.bew`.
-- `avatarlabs-js-plugin-wallet` declares ISC in `package.json` and also contains a GPL-3 licence text file (`LICENSE.upstream`); see its `NOTICE`.
+- `avatarlabs-js-plugin-wallet` declares ISC in `package.json` and also contains a GPL-3 licence text file (`LICENSE.gpl3`); see its `NOTICE`.
 - Not published to an npm registry yet; install from this repository.
