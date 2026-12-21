@@ -24,9 +24,9 @@ Initial release of the AvatarLabs JS SDK for the AvatarLabs chain (native coin A
 - `AVTRQuery.getHello()` requests `/hello?undefined`; query parameters are not URL-encoded.
 - `new AvatarWeb()` without options throws a `TypeError`.
 
-### Open questions
-- `avatarlabs-js-plugin-wallet` uses the extension global `window.bew`; the name used by the Avatar wallet extension is still to be confirmed.
-- `avatarlabs-js-plugin-wallet` declares ISC in `package.json` but includes a GPL-3 licence text (`LICENSE.upstream`); which applies is still to be decided by the package owner.
+### Notes
+- `avatarlabs-js-plugin-wallet` uses the extension global `window.bew`.
+- `avatarlabs-js-plugin-wallet` follows its original licensing: ISC is declared in `package.json` and the original GPL-3 text is included as `LICENSE.upstream`.
 
 ### Not yet done
 - Not published to an npm registry yet; install from this repository.

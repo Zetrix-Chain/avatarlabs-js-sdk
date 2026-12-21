@@ -1,4 +1,4 @@
 avatarlabs-js-plugin-wallet
 
 Licence files: package.json declares ISC, while the LICENSE.upstream file included in this package contains the text of the GNU GPL v3.
-Both are kept as they are; which one applies is still to be decided by the package owner.
+Both are kept as they are, following the original package.

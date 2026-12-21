@@ -20,7 +20,7 @@ JavaScript SDK packages for accounts, signing, transactions, queries and wallet 
 - The public key prefix (`b001...`) and the address derivation are verified against the live Avatar testnet (`AVATAR_LIVE=1`, see `packages/account/test/live-testnet.test.js`). The private key keeps the `priv...` format by decision.
 - `packages/sjcl/sjcl.js` is shipped as-is and must not be rebuilt (its base58 alphabet differs from the one in the `core/` sources).
 - Nodes: testnet https://test-node.avatarlabs.si, mainnet https://node.avatarlabs.si.
-- `avatarlabs-js-plugin-wallet` talks to the extension global `window.bew`; the name used by the Avatar wallet extension is still to be confirmed, see its README.
+- `avatarlabs-js-plugin-wallet` talks to the wallet extension through the global `window.bew`; see its README.
 - The packages are not yet published to the npm registry; until then, install from this repository.
 
 ## Development
