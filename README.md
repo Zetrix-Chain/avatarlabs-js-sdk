@@ -21,7 +21,7 @@ JavaScript SDK packages for accounts, signing, transactions, queries and wallet 
 - `packages/sjcl/sjcl.js` is shipped as-is and must not be rebuilt (its base58 alphabet differs from the one in the `core/` sources).
 - Nodes: testnet https://test-node.avatarlabs.si, mainnet https://node.avatarlabs.si.
 - `avatarlabs-js-plugin-wallet` talks to the wallet extension through the global `window.bew`; see its README.
-- The packages are not yet published to the npm registry; until then, install from this repository.
+- Install from npm: `npm i avatarlabs-js-web` (pulls in the other `avatarlabs-*` packages).
 
 ## Development
 
