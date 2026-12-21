@@ -30,7 +30,7 @@ Nodes: testnet `https://test-node.avatarlabs.si`, mainnet `https://node.avatarla
 
 ## Known behaviours
 
-`new AvatarWeb()` without options throws a `TypeError`. The private key keeps the `priv...` format; see `avatarlabs-js-account` for key and address details.
+`new AvatarWeb()` without options throws a `TypeError`. The private key uses the `priv...` format; see `avatarlabs-js-account` for key and address details.
 
 ## Tests
 

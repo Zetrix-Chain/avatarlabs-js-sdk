@@ -19,6 +19,6 @@ Nodes: testnet `https://test-node.avatarlabs.si`, mainnet `https://node.avatarla
 
 - There is no `getMetadata`, `getBalance`, `getNonce`, `getLatestInfo`, `getValidators` or `sendTransaction` method and no `timeout` option.
 - `getHello()` requests `/hello?undefined`. Parameters are not URL-encoded. Without `host` the URL is `undefined/...`.
-- Uses the deprecated `request-promise` package.
+- Uses native `fetch` (Node >= 18). A non-2xx response rejects with `StatusCodeError` (`statusCode`, `error`); a 2xx response with invalid JSON rejects with `SyntaxError`.
 
 Tests: `npm test` (vitest, HTTP mocked).

@@ -1,5 +1,5 @@
 // Characterization tests: pin the key/keystore/mnemonic behaviour.
-// (The private/public key formats are fixed by decision; the address head is covered in address.test.js.)
+// (The address head is covered in address.test.js.)
 import { describe, it, expect } from 'vitest'
 import { createRequire } from 'node:module'
 const account = createRequire(import.meta.url)('../lib')

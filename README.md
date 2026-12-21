@@ -10,14 +10,14 @@ JavaScript SDK packages for accounts, signing, transactions, queries and wallet 
 | `avatarlabs-js-util` | `packages/util` | Small helpers |
 | `avatarlabs-js-signer` | `packages/signer` | Ed25519 sign / verify |
 | `avatarlabs-js-transaction` | `packages/transaction` | Build, sign and submit transactions |
-| `avatarlabs-js-query` | `packages/query` | Node HTTP queries (`AvatarQuery`) |
+| `avatarlabs-js-query` | `packages/query` | Node HTTP queries (`AvatarQuery`, native `fetch`) |
 | `avatarlabs-js-unit` | `packages/unit` | Unit conversion helpers |
 | `avatarlabs-js-plugin-wallet` | `packages/plugin-wallet` | Browser bridge to the wallet extension |
 | `avatarlabs-js-web` | `packages/web` | All-in-one entry point (`AvatarWeb`) |
 
 **Notes**
 - Addresses are `AVTR3...` (38 chars); head bytes `0F E8 C7` + version `60`.
-- The public key prefix (`b001...`) and the address derivation are verified against the live Avatar testnet (`AVATAR_LIVE=1`, see `packages/account/test/live-testnet.test.js`). The private key keeps the `priv...` format by decision.
+- The public key prefix (`b001...`) and the address derivation are verified against the live Avatar testnet (`AVATAR_LIVE=1`, see `packages/account/test/live-testnet.test.js`). The private key uses the `priv...` format.
 - `packages/sjcl/sjcl.js` is shipped as-is and must not be rebuilt (its base58 alphabet differs from the one in the `core/` sources).
 - Nodes: testnet https://test-node.avatarlabs.si, mainnet https://node.avatarlabs.si.
 - `avatarlabs-js-plugin-wallet` talks to the wallet extension through the global `window.bew`; see its README.
@@ -34,6 +34,6 @@ AVATAR_LIVE=1 npm test -w avatarlabs-js-account # checks on-chain public keys an
 npm run test:coverage # v8 coverage for every package except sjcl (text + lcov in packages/*/coverage)
 ```
 
-Test layout: `packages/account/test` (addresses, characterization, edge cases, opt-in live testnet check), `packages/{util,signer,transaction,query,unit,plugin-wallet}/test` (characterization tests, offline: HTTP mocked, fake `window`), `packages/web/test` (AvatarWeb wiring, signer, offline transaction build/sign, query with mocked HTTP), `packages/sjcl/test` (SJCL suite against the shipped build, base58). Coverage excludes the vendored `sjcl.js` and `nacl` and the generated `lib/protobuf`; the `test:coverage` run enforces a floor ~5 points below the measured values (see each `vitest.config.mjs`).
+Test layout: `packages/account/test` (addresses, characterization, edge cases, keystore golden vectors, opt-in live testnet check), `packages/{util,signer,transaction,query,unit,plugin-wallet}/test` (characterization tests, offline: HTTP mocked, fake `window`), `packages/web/test` (AvatarWeb wiring, signer, offline transaction build/sign, query with mocked HTTP), `packages/sjcl/test` (SJCL suite against the shipped build, base58). Coverage excludes the vendored `sjcl.js` and `nacl` and the generated `lib/protobuf`; the `test:coverage` run enforces a floor ~5 points below the measured values (see each `vitest.config.mjs`).
 
 Running the tests requires Node 22.12 or newer (vitest 5); CI runs Node 22 and 24.

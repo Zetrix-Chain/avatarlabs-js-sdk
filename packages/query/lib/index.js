@@ -1,5 +1,5 @@
 'use strict'
-const rp = require('request-promise')
+const { requestJson } = require('./http')
 
 class AvatarQuery {
   constructor (options = {}) {
@@ -7,22 +7,11 @@ class AvatarQuery {
   }
 
   async _get (method, params) {
-    const options = {
-      method: 'GET',
-      uri: `${this.host}/${method}?${params}`,
-      json: true
-    }
-    return rp(options)
+    return requestJson('GET', `${this.host}/${method}?${params}`)
   }
 
   async _post (method, paramsJson) {
-    const options = {
-      method: 'POST',
-      uri: `${this.host}/${method}`,
-      body: paramsJson,
-      json: true
-    }
-    return rp(options)
+    return requestJson('POST', `${this.host}/${method}`, paramsJson)
   }
 
   async getBlockInfo (blockNumber) {

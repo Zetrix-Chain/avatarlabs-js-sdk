@@ -1,11 +1,11 @@
-// sjcl.js must stay byte-identical to the build shipped in zetrix-sjcl 1.0.0.
+// sjcl.js is a pre-built bundle and must stay byte-identical (pinned by size and SHA-256 below).
 // Rebuilding with `make` from core/ would change the base58 alphabet and break addresses.
 import { it, expect } from 'vitest'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-it('sjcl.js is byte-identical to zetrix-sjcl 1.0.0 sjcl.js', () => {
+it('sjcl.js is byte-identical to the pinned build', () => {
   const buf = readFileSync(fileURLToPath(new URL('../sjcl.js', import.meta.url)))
   expect(buf.length).toBe(28833)
   expect(createHash('sha256').update(buf).digest('hex'))

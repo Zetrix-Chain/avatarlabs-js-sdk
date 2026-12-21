@@ -19,8 +19,8 @@ Addresses with any other head (for example `ZTX...`) are rejected.
 
 The public key prefix (`b001...`) and the address derivation are verified against the live Avatar testnet: the signature
 public keys of on-chain transactions are accepted by `isPublicKey` and derive the transaction's `source_address` through
-`publicToAddress` (see `test/live-testnet.test.js`, run with `AVATAR_LIVE=1`). The private key keeps the `priv...` format
-(bytes `DA 37 9F` + version) by decision.
+`publicToAddress` (see `test/live-testnet.test.js`, run with `AVATAR_LIVE=1`). The private key uses the `priv...` format
+(bytes `DA 37 9F` + version).
 
 ## Notes
 

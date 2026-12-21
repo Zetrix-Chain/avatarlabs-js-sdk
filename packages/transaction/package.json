@@ -31,10 +31,10 @@
     "avatarlabs-js-account": "0.0.1",
     "avatarlabs-js-signer": "0.0.1",
     "avatarlabs-js-util": "0.0.1",
-    "crypto-js": "3.1.9-1",
     "google-protobuf": "^3.10.0-rc.1",
-    "long": "^4.0.0",
-    "request-promise": "^4.2.2",
-    "sha256": "^0.2.0"
+    "long": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

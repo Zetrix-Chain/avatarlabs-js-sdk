@@ -1,5 +1,5 @@
 'use strict'
-const rp = require('request-promise')
+const { requestJson } = require('./http')
 const account = require('avatarlabs-js-account')
 const signer = require('avatarlabs-js-signer')
 const long = require('long')
@@ -164,13 +164,7 @@ class Transaction {
         signatures: signatures
       }]
     }
-    const options = {
-      method: 'POST',
-      uri: `${this.host}/submitTransaction`,
-      body: postData,
-      json: true
-    }
-    return rp(options)
+    return requestJson('POST', `${this.host}/submitTransaction`, postData)
   }
 
   parseTransactionBlob(txBlob) {

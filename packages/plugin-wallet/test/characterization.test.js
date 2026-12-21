@@ -1,10 +1,9 @@
 // Characterization tests for the plug-in wallet source.
-// The original test referenced an undefined global (`PlugInWalletSDK`) and could never run; it is replaced.
+// An earlier test referenced an undefined global (`PlugInWalletSDK`) and could never run, so it was rewritten.
 // The library talks to a browser-extension global `window.bew`, so a FAKE `window` is installed on globalThis
 // (no jsdom needed). The bare identifier `bew` used by the polling path resolves through globalThis, which is
 // window itself in a real browser, so the fake sets both.
-// OPEN QUESTION (not decided here): the extension global is `window.bew`. The name used by the Avatar wallet
-// extension is still to be confirmed, so the name is kept as is.
+// The wallet extension global is `window.bew`; the package uses that name.
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)

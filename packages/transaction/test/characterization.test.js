@@ -3,7 +3,7 @@
 // Here everything is offline: HTTP is mocked and nothing is ever submitted. Fixed placeholder address strings are
 // used (protobuf accepts any string) so the golden blobs do not depend on the chain's address format.
 // Known behaviours are pinned with "quirk:" in the test name.
-import { describe, it, expect, beforeAll, beforeEach, afterAll, vi } from 'vitest'
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest'
 import { createRequire } from 'node:module'
 import { createHash } from 'node:crypto'
 const require = createRequire(import.meta.url)
@@ -13,30 +13,32 @@ const PRIV = 'privBwfZs7UXoUECDhPFAcnSMxdMLeLcBxRXZMpDADdAHb4AXJv8xq8f'
 const PUB = 'b001e20e3e4e2d487e185a7df98df4f94f187dbea9aad025fdcd6b25c265737ebfc8a1f83209'
 const sha256 = (hex) => createHash('sha256').update(Buffer.from(hex, 'hex')).digest('hex')
 
-const rp = vi.fn()
-const rpPath = require.resolve('request-promise')
-const libPath = require.resolve('../lib')
-let saved, Transaction
+const fetchMock = vi.fn()
+const ok = (o, s = 200) => new Response(JSON.stringify(o), { status: s })
+let Transaction
 const signer = require('avatarlabs-js-signer')
 
 beforeAll(() => {
-  saved = { rp: require.cache[rpPath], lib: require.cache[libPath] }
-  require.cache[rpPath] = { id: rpPath, filename: rpPath, loaded: true, exports: rp }
-  delete require.cache[libPath]
   Transaction = require('../lib')
 })
 
-afterAll(() => {
-  for (const [p, k] of [[rpPath, 'rp'], [libPath, 'lib']]) {
-    if (saved[k]) require.cache[p] = saved[k]
-    else delete require.cache[p]
-  }
-})
+// a Response body is single-use, so build a fresh one per call
+const respond = (o, s) => fetchMock.mockImplementation(async () => ok(o, s))
 
 beforeEach(() => {
-  rp.mockReset()
-  rp.mockResolvedValue({ error_code: 0 })
+  fetchMock.mockReset()
+  vi.stubGlobal('fetch', fetchMock)
+  respond({ error_code: 0 })
 })
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
+const lastCall = () => {
+  const [url, init] = fetchMock.mock.calls.at(-1)
+  return { url, init, body: init.body === undefined ? undefined : JSON.parse(init.body) }
+}
 
 const opHex = (type, args) => {
   const tx = new Transaction()
@@ -231,13 +233,12 @@ describe('submit (HTTP mocked, nothing is sent)', () => {
     const tx = new Transaction({ host: HOST })
     const sigs = [{ sign_data: 'aa', public_key: 'bb' }]
     const out = await tx.submitTrans('0a0b', sigs)
-    expect(rp).toHaveBeenCalledTimes(1)
-    expect(rp.mock.calls[0][0]).toEqual({
-      method: 'POST',
-      uri: `${HOST}/submitTransaction`,
-      body: { items: [{ transaction_blob: '0a0b', signatures: sigs }] },
-      json: true
-    })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const { url, init, body } = lastCall()
+    expect(url).toBe(`${HOST}/submitTransaction`)
+    expect(init.method).toBe('POST')
+    expect(init.headers['content-type']).toBe('application/json')
+    expect(body).toEqual({ items: [{ transaction_blob: '0a0b', signatures: sigs }] })
     expect(out).toEqual({ error_code: 0 })
   })
 
@@ -246,16 +247,16 @@ describe('submit (HTTP mocked, nothing is sent)', () => {
     tx.blob = '0a0b'
     tx.signatures = [{ sign_data: 'aa', public_key: 'bb' }]
     await tx.submitTransaction()
-    expect(rp.mock.calls[0][0].body.items[0]).toEqual({ transaction_blob: '0a0b', signatures: tx.signatures })
+    expect(lastCall().body.items[0]).toEqual({ transaction_blob: '0a0b', signatures: tx.signatures })
   })
 
   it('quirk: submitting without a blob or signatures is not validated (empty values are posted)', async () => {
     await new Transaction({ host: HOST }).submitTransaction()
-    expect(rp.mock.calls[0][0].body).toEqual({ items: [{ transaction_blob: '', signatures: [] }] })
+    expect(lastCall().body).toEqual({ items: [{ transaction_blob: '', signatures: [] }] })
   })
 
   it('propagates HTTP errors', async () => {
-    rp.mockRejectedValueOnce(new Error('ECONNREFUSED'))
+    fetchMock.mockRejectedValueOnce(new Error('ECONNREFUSED'))
     await expect(new Transaction({ host: HOST }).submitTrans('00', [])).rejects.toThrow('ECONNREFUSED')
   })
 })

@@ -1,7 +1,7 @@
 // Characterization tests for the unit source.
 // Four earlier tests are kept, but three of them were STALE against the code (they expected
 // 10^8 scaling and a wrong unitWithDecimals value, and fail with the shipped lib). They are pinned here with the
-// values the code really produces; the original expectations are quoted in comments.
+// values the code really produces; the earlier expectations are quoted in comments.
 import { describe, it, expect } from 'vitest'
 import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)

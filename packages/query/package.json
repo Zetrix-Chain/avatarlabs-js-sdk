@@ -27,7 +27,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "dependencies": {
-    "request-promise": "^4.2.2"
+  "engines": {
+    "node": ">=18"
   }
 }
