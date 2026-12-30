@@ -1,6 +1,6 @@
 # avatarlabs-js-query
 
-Node (HTTP) queries for the AvatarLabs chain. Version 0.0.1.
+Node (HTTP) queries for the AvatarLabs chain. Version 0.0.2.
 The class is `AvatarQuery`. See `NOTICE`.
 
 ```js

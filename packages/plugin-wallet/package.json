@@ -1,6 +1,6 @@
 {
   "name": "avatarlabs-js-plugin-wallet",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Browser plug-in wallet bridge for the AvatarLabs chain (talks to window.bew).",
   "main": "lib/index.js",
   "files": [

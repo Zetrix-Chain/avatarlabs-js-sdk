@@ -1,6 +1,6 @@
 {
   "name": "avatarlabs-js-sdk",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "AvatarLabs JavaScript SDK monorepo (avatarlabs-sjcl, avatarlabs-js-account, -signer, -transaction, -query, -unit, -util, -plugin-wallet, -web) for the AvatarLabs chain (native coin AVTR).",
   "workspaces": [

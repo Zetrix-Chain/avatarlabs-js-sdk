@@ -1,6 +1,6 @@
 {
   "name": "avatarlabs-js-unit",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Unit conversion helpers (gas, uGas, token decimals) for the AvatarLabs chain.",
   "main": "lib/index.js",
   "files": [

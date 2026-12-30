@@ -1,6 +1,6 @@
 # avatarlabs-js-web
 
-Light-weight JS utility for the AvatarLabs chain (native coin AVTR). Version 0.0.1.
+Light-weight JS utility for the AvatarLabs chain (native coin AVTR). Version 0.0.2.
 
 ```js
 const AvatarWeb = require('avatarlabs-js-web')

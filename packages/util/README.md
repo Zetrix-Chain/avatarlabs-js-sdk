@@ -1,6 +1,6 @@
 # avatarlabs-js-util
 
-Small helpers for the AvatarLabs JS SDK. Version 0.0.1.
+Small helpers for the AvatarLabs JS SDK. Version 0.0.2.
 See `NOTICE` for the licence.
 
 ```js

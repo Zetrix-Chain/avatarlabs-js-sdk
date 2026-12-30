@@ -1,6 +1,6 @@
 # avatarlabs-js-signer
 
-Ed25519 sign / verify for the AvatarLabs chain. Version 0.0.1.
+Ed25519 sign / verify for the AvatarLabs chain. Version 0.0.2.
 Uses `avatarlabs-js-account` and `avatarlabs-sjcl`, and a vendored TweetNaCl build (`lib/vendor/nacl.js`). See `NOTICE`.
 
 ```js

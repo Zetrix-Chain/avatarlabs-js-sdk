@@ -1,6 +1,6 @@
 # avatarlabs-sjcl
 
-Stanford Javascript Crypto Library (SJCL) for the AvatarLabs SDK. Version 0.0.1.
+Stanford Javascript Crypto Library (SJCL) for the AvatarLabs SDK. Version 0.0.2.
 Contains [bitwiseshiftleft/sjcl](https://github.com/bitwiseshiftleft/sjcl) (BSD-2-Clause OR GPL-2.0-only); see `NOTICE`.
 
 ```js

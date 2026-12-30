@@ -112,8 +112,7 @@ function parsePublicKey (publicKey) {
  * @public
  */
 function generate () {
-  const srcKeyPair = nacl.sign.keyPair()
-  const seed = srcKeyPair.publicKey
+  const seed = randomBytes(32)
   const keyPair = nacl.sign.keyPair.fromSeed(seed)
   const rawPrivateKey = Array.from(seed)
   const rawPublicKey = Array.from(keyPair.publicKey)

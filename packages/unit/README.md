@@ -1,6 +1,6 @@
 # avatarlabs-js-unit
 
-Unit conversion helpers for the AvatarLabs chain. Version 0.0.1.
+Unit conversion helpers for the AvatarLabs chain. Version 0.0.2.
 See `NOTICE` for the licence.
 
 ```js

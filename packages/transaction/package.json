@@ -1,6 +1,6 @@
 {
   "name": "avatarlabs-js-transaction",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "A transaction module for the AvatarLabs chain.",
   "main": "lib/index.js",
   "files": [
@@ -28,9 +28,9 @@
     "access": "public"
   },
   "dependencies": {
-    "avatarlabs-js-account": "0.0.1",
-    "avatarlabs-js-signer": "0.0.1",
-    "avatarlabs-js-util": "0.0.1",
+    "avatarlabs-js-account": "0.0.2",
+    "avatarlabs-js-signer": "0.0.2",
+    "avatarlabs-js-util": "0.0.2",
     "google-protobuf": "^3.10.0-rc.1",
     "long": "^4.0.0"
   },

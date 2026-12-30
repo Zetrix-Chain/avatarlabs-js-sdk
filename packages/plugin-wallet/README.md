@@ -1,6 +1,6 @@
 # avatarlabs-js-plugin-wallet
 
-Browser bridge to the wallet browser extension, for the AvatarLabs chain. Version 0.0.1.
+Browser bridge to the wallet browser extension, for the AvatarLabs chain. Version 0.0.2.
 See `NOTICE` for the licence files.
 
 ```js

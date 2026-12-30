@@ -106,7 +106,7 @@ describe('module shape', () => {
     expect(Object.keys(signer).sort()).toEqual(['sign', 'verify'])
   })
 
-  it('vendored nacl: seed-based keypairs need no randomness (the Math.random PRNG fallback is never reached)', () => {
+  it('vendored nacl: seed-based keypairs need no randomness (no random source is used)', () => {
     const nacl = require('../lib/vendor/nacl')
     const kp = nacl.sign.keyPair.fromSeed(new Uint8Array(32))
     expect(kp.publicKey).toHaveLength(32)

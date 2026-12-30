@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.0.2] - 2026-12-30
+
+### Security
+- Key generation now always uses the platform's cryptographically secure random generator, and throws if none is available (`avatarlabs-js-account`, `avatarlabs-js-signer`). Upgrading to 0.0.2 is recommended.
+- `avatarlabs-js-account` and `avatarlabs-js-signer` declare `"browser": { "crypto": false }`, so browser bundlers do not need a Node `crypto` polyfill for the vendored `nacl`.
+
 ## [0.0.1] - 2026-12-21
 
 Initial release of the AvatarLabs JS SDK for the AvatarLabs chain (native coin AVTR).

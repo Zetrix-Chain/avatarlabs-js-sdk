@@ -1,6 +1,6 @@
 # AvatarLabs JS SDK
 
-npm-workspaces monorepo for the AvatarLabs chain (native coin AVTR). Version 0.0.1.
+npm-workspaces monorepo for the AvatarLabs chain (native coin AVTR). Version 0.0.2.
 JavaScript SDK packages for accounts, signing, transactions, queries and wallet integration on the AvatarLabs chain.
 
 | Package | Directory | Purpose |

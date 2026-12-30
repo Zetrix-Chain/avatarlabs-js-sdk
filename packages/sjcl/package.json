@@ -1,6 +1,6 @@
 {
   "name": "avatarlabs-sjcl",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Stanford Javascript Crypto Library",
   "main": "sjcl.js",
   "author": "bitwiseshiftleft",

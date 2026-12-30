@@ -1,6 +1,6 @@
 # avatarlabs-js-account
 
-Account utilities (key pairs, addresses, keystores, mnemonics) for the AvatarLabs chain (native coin AVTR). Version 0.0.1.
+Account utilities (key pairs, addresses, keystores, mnemonics) for the AvatarLabs chain (native coin AVTR). Version 0.0.2.
 
 ```js
 const account = require('avatarlabs-js-account')

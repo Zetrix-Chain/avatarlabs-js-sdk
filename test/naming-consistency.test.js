@@ -53,7 +53,7 @@ describe.each(PACKAGES)('$name pack contents', ({ dir, name }) => {
   it('is named and versioned as expected', () => {
     const pkg = JSON.parse(readFileSync(path.join(root, dir, 'package.json'), 'utf8'))
     expect(pkg.name).toBe(name)
-    expect(pkg.version).toBe('0.0.1')
+    expect(pkg.version).toBe('0.0.2')
   })
 
   it('ships a README', () => {
@@ -102,7 +102,7 @@ describe('dependency graph', () => {
   for (const [dir, deps] of Object.entries(INTERNAL)) {
     it(`${dir} depends on its avatarlabs-* siblings at the exact workspace version`, () => {
       const pkg = readPkg(dir)
-      for (const dep of deps) expect(pkg.dependencies[dep], `${dir} -> ${dep}`).toBe('0.0.1')
+      for (const dep of deps) expect(pkg.dependencies[dep], `${dir} -> ${dep}`).toBe('0.0.2')
     })
   }
 

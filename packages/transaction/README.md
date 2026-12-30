@@ -1,6 +1,6 @@
 # avatarlabs-js-transaction
 
-Build, sign and submit transactions for the AvatarLabs chain (native coin AVTR). Version 0.0.1.
+Build, sign and submit transactions for the AvatarLabs chain (native coin AVTR). Version 0.0.2.
 Uses `avatarlabs-js-account`, `avatarlabs-js-signer` and `avatarlabs-js-util`; the protobuf files in `lib/protobuf/` are generated. See `NOTICE`.
 
 ```js
